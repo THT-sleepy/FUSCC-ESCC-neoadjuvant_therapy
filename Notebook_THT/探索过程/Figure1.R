@@ -353,7 +353,7 @@ print(tmp)
 ##### matrix
 mat1 <- df_clin %>%
   left_join(df_gex,by=c("patient_id")) %>%
-  select(pCR,MPR,patient_id,patient_number,treatment_stage,anatomic_site) %>%
+  dplyr::select(pCR,MPR,patient_id,patient_number,treatment_stage,anatomic_site) %>%
   distinct() 
 mat1$treatment_stage <- factor(mat1$treatment_stage,levels=c("pre","on","post"))
 mat1 <- mat1 %>%
@@ -446,7 +446,7 @@ m <- df_gex %>%
   group_by(sample, immune_major_celltype) %>%
   summarise(count = n(), .groups = "drop_last") %>%  
   mutate(ratio = count / sum(count)) %>%
-  select(-count) %>%
+  dplyr::select(-count) %>%
   pivot_wider(
     id_cols = sample,
     names_from = immune_major_celltype,
@@ -494,3 +494,12 @@ pd = packLegend(lgd_MPR,lgd_pCR,lgd_treatmentstage,lgd_tissue,lgd_majorcelltype,
 pdf("output/Propheatmap_Immune.pdf",width = 22,height = 6)
 draw(ht1,annotation_legend_list=pd)  
 dev.off()
+
+###修改为两行
+
+
+
+
+
+
+
