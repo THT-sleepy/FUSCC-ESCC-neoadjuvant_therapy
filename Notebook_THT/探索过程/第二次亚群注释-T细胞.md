@@ -1145,3 +1145,28 @@ dp.style(dot_edge_color='black', dot_edge_lw=1).savefig("plots/1125_dotplot_NKT_
 
 ```
 <img src="..\figures\1125_dotplot_NKT_ILC.png">
+
+
+
+
+adata_subset = adata[
+    (adata.obs['minor_celltype'].str.contains('CD8')) &(adata.obs['sample_group'].isin(['pbmc_op']))
+].copy()
+
+marker_genes = {
+    "Tpex":["TCF7","PDCD1","SLAMF6","HAVCR2","TOX",],
+    "Tn": ["CCR7", "LEF1", "SELL", "TCF7", "MAL"],
+    "Tm_Teff":["KLRG1","IL7R"],
+    "Temra": ["CX3CR1","KLRG1","TBX21","FGFBP2","ASCL2","S1PR1","S1PR5"],
+    "Tem/Teff": ["FOS", "JUN","GNLY","GZMK","GZMH","GZMA","GZMB"],
+    "Trm": ["ITGAE","ZNF683","CXCR6"],
+    "Tact":["CD69","IL2RA"],
+    "Tex": ["PDCD1", "HAVCR2", "LAG3", "LAYN", "TIGIT", "ENTPD1", "CXCL13", "CTLA4", "TNFRSF18", "TOX",],
+    "MAIT": ["SLC4A10","KLRB1","RORC","ZBTB16","NCR3"],
+}
+sc.pl.dotplot(
+        adata_subset,
+        groupby="minor_celltype",
+        var_names=marker_genes,
+        standard_scale="var"
+    )
