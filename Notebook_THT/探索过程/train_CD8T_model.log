@@ -1,0 +1,167 @@
+nohup: ignoring input
+🍳 Preparing data before training
+✂️ 2109 non-expressed genes are filtered out
+🔬 Input data has 66799 cells and 19562 genes
+⚖️ Scaling input data
+🏋️ Training data using SGD logistic regression
+✅ Model training done!
+🍳 Preparing data before training
+🔬 Input data has 66799 cells and 2145 genes
+⚖️ Scaling input data
+🏋️ Training data using logistic regression
+✅ Model training done!
+⚠️ Warning: invalid expression matrix, expect ALL genes and log1p normalized expression to 10000 counts per cell. The prediction result may not be accurate
+🔬 Input data has 66799 cells and 2145 genes
+🔗 Matching reference genes in the model
+🧬 2145 features used for prediction
+⚖️ Scaling input data
+🖋️ Predicting labels
+✅ Prediction done!
+👀 Can not detect a neighborhood graph, will construct one before the over-clustering
+⛓️ Over-clustering input data with resolution set to 20
+🗳️ Majority voting the predictions
+✅ Majority voting done!
+WARNING: saving figure to file /home/data/t190513/FUSCC-ESCC-neoadjuvant_thrapy/output/CellTypist_CD8T_reference_validation/CellTypist_dotplot_reference_CellTypist_raw_prediction_dotplot.pdf
+WARNING: saving figure to file /home/data/t190513/FUSCC-ESCC-neoadjuvant_thrapy/output/CellTypist_CD8T_reference_validation/CellTypist_dotplot_reference_CellTypist_majority_voting_dotplot.pdf
+================================================================================
+Reference path: /home/data/t190513/FUSCC-ESCC-neoadjuvant_thrapy/RData/CD8T_reanno.h5ad
+Output directory: /home/data/t190513/FUSCC-ESCC-neoadjuvant_thrapy/output/CellTypist_CD8T_reference_validation
+Model path: /home/data/t190513/FUSCC-ESCC-neoadjuvant_thrapy/output/CellTypist_CD8T_reference_validation/CellTypist_model_CD8T_reanno_top500.pkl
+================================================================================
+
+================================================================================
+Reading the CD8 T-cell reference dataset
+================================================================================
+AnnData object with n_obs × n_vars = 66799 × 21671
+    obs: 'sample', 'major_celltype', 'minor_celltype', 'minor_UMAP1', 'minor_UMAP2'
+    var: 'gene_ids', 'feature_types', 'mt', 'ribo', 'hb', 'n_cells_by_counts', 'mean_counts', 'log1p_mean_counts', 'pct_dropout_by_counts', 'total_counts', 'log1p_total_counts', 'n_cells', 'highly_variable', 'means', 'dispersions', 'dispersions_norm', 'highly_variable_nbatches', 'highly_variable_intersection', 'ensg', 'chromosome', 'start', 'end', 'symbol'
+    uns: 'hvg', 'leiden_res0_6', 'leiden_res0_6_colors', 'leiden_res0_8', 'leiden_res0_8_colors', 'leiden_res1', 'leiden_res1_colors', 'major_celltype_colors', 'neighbors', 'pca', 'sample_colors', 'umap'
+    layers: 'counts'
+
+Reference obs columns:
+['sample', 'major_celltype', 'minor_celltype', 'minor_UMAP1', 'minor_UMAP2']
+
+Reference layers:
+['counts']
+
+Reference label counts:
+minor_celltype
+CD8_c01_Tem/Teff_CXCR4    12274
+CD8_c02_Tem/Teff_CCL5     10160
+CD8_c03_Tex_CXCL13        11320
+CD8_c04_Tex_GNLY          10679
+CD8_c05_Tex_IFNG           2960
+CD8_c06_T_IL7R             4430
+CD8_c07_Temra_FGFBP2      14976
+Name: count, dtype: int64
+
+[Reference CD8T] Original shape: (66799, 21671)
+[Reference CD8T] var columns:
+['gene_ids', 'feature_types', 'mt', 'ribo', 'hb', 'n_cells_by_counts', 'mean_counts', 'log1p_mean_counts', 'pct_dropout_by_counts', 'total_counts', 'log1p_total_counts', 'n_cells', 'highly_variable', 'means', 'dispersions', 'dispersions_norm', 'highly_variable_nbatches', 'highly_variable_intersection', 'ensg', 'chromosome', 'start', 'end', 'symbol']
+[Reference CD8T] No gene-symbol column was found. Keeping the current var_names.
+[Reference CD8T] Shape after gene-name cleanup: (66799, 21671)
+
+[Reference CD8T] Available layers:
+['counts']
+[Reference CD8T] Using layers['counts'] as raw counts.
+[Reference CD8T] Processed X range: 0.4678 to 8.7484
+
+Gene filtering:
+Genes before filtering: 21671
+Prefix genes removed: 0
+Stress genes removed: 0
+Genes retained: 21671
+
+Removed stress genes:
+[]
+
+First 30 removed prefix genes:
+[]
+
+Reference shape after all preprocessing:
+(66799, 21671)
+
+Important gene check:
+      gene  present_in_reference
+0    CXCR4                  True
+1     CD69                  True
+2    NR4A2                  True
+3     BTG1                  True
+4  ZFP36L2                  True
+5    SARAF                  True
+
+================================================================================
+Training full_reference
+Training shape: (66799, 21671)
+================================================================================
+Feature-selection model time: 2.48 minutes
+Top genes selected per class: 500
+Unique selected genes: 2145
+CXCR4 included: True
+Final model training time: 1.67 minutes
+
+Final CellTypist model saved to:
+/home/data/t190513/FUSCC-ESCC-neoadjuvant_thrapy/output/CellTypist_CD8T_reference_validation/CellTypist_model_CD8T_reanno_top500.pkl
+
+================================================================================
+Self-prediction on the complete reference dataset
+================================================================================
+Reference prediction time: 45.70 seconds
+
+Raw prediction overall metrics:
+                         dataset  accuracy  balanced_accuracy  macro_f1  weighted_f1
+0  Full_reference_raw_prediction  0.919475           0.908235  0.913442     0.919153
+
+Raw prediction class-specific metrics:
+                         dataset          minor_celltype  precision    recall  f1-score       support
+0  Full_reference_raw_prediction  CD8_c01_Tem/Teff_CXCR4   0.919744  0.937429  0.928502  12274.000000
+1  Full_reference_raw_prediction   CD8_c02_Tem/Teff_CCL5   0.908729  0.897638  0.903149  10160.000000
+2  Full_reference_raw_prediction      CD8_c03_Tex_CXCL13   0.904462  0.873940  0.888939  11320.000000
+3  Full_reference_raw_prediction        CD8_c04_Tex_GNLY   0.891289  0.927428  0.908999  10679.000000
+4  Full_reference_raw_prediction        CD8_c05_Tex_IFNG   0.958010  0.917230  0.937176   2960.000000
+5  Full_reference_raw_prediction          CD8_c06_T_IL7R   0.897285  0.828217  0.861369   4430.000000
+6  Full_reference_raw_prediction    CD8_c07_Temra_FGFBP2   0.956348  0.975761  0.965957  14976.000000
+7  Full_reference_raw_prediction                accuracy   0.919475  0.919475  0.919475      0.919475
+8  Full_reference_raw_prediction               macro avg   0.919409  0.908235  0.913442  66799.000000
+9  Full_reference_raw_prediction            weighted avg   0.919342  0.919475  0.919153  66799.000000
+
+Majority-voting overall metrics:
+                          dataset  accuracy  balanced_accuracy  macro_f1  weighted_f1
+0  Full_reference_majority_voting  0.640923           0.550806  0.560819     0.626358
+
+Majority-voting class-specific metrics:
+                          dataset          minor_celltype  precision    recall  f1-score       support
+0  Full_reference_majority_voting  CD8_c01_Tem/Teff_CXCR4   0.648542  0.829884  0.728091  12274.000000
+1  Full_reference_majority_voting   CD8_c02_Tem/Teff_CCL5   0.575708  0.593898  0.584662  10160.000000
+2  Full_reference_majority_voting      CD8_c03_Tex_CXCL13   0.554875  0.543993  0.549380  11320.000000
+3  Full_reference_majority_voting        CD8_c04_Tex_GNLY   0.474019  0.425414  0.448403  10679.000000
+4  Full_reference_majority_voting        CD8_c05_Tex_IFNG   0.643508  0.190878  0.294424   2960.000000
+5  Full_reference_majority_voting          CD8_c06_T_IL7R   0.604570  0.352370  0.445237   4430.000000
+6  Full_reference_majority_voting    CD8_c07_Temra_FGFBP2   0.835823  0.919204  0.875533  14976.000000
+7  Full_reference_majority_voting                accuracy   0.640923  0.640923  0.640923      0.640923
+8  Full_reference_majority_voting               macro avg   0.619578  0.550806  0.560819  66799.000000
+9  Full_reference_majority_voting            weighted avg   0.632539  0.640923  0.626358  66799.000000
+
+================================================================================
+Patient-level cross-validation
+================================================================================
+
+Patient-level CV was skipped because `patient` was not found in reference .obs.
+
+================================================================================
+CellTypist model training and validation completed
+================================================================================
+Final model:
+/home/data/t190513/FUSCC-ESCC-neoadjuvant_thrapy/output/CellTypist_CD8T_reference_validation/CellTypist_model_CD8T_reanno_top500.pkl
+
+Selected feature genes:
+/home/data/t190513/FUSCC-ESCC-neoadjuvant_thrapy/output/CellTypist_CD8T_reference_validation/full_reference_selected_genes.csv
+
+Reference self-prediction results:
+/home/data/t190513/FUSCC-ESCC-neoadjuvant_thrapy/output/CellTypist_CD8T_reference_validation/reference_self_prediction_labels.csv
+
+Patient-level cross-validation results:
+/home/data/t190513/FUSCC-ESCC-neoadjuvant_thrapy/output/CellTypist_CD8T_reference_validation/patient_CV_summary.csv
+
+All outputs were saved to:
+/home/data/t190513/FUSCC-ESCC-neoadjuvant_thrapy/output/CellTypist_CD8T_reference_validation

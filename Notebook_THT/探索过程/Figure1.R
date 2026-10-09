@@ -16,6 +16,16 @@ library(rstatix)
 library(ComplexHeatmap)
 
 
+cd8t_subtype_col <- c(
+  "CD8_c01_Tem/Teff_CXCR4"= '#F2D7D0',
+  "CD8_c02_Tem/Teff_CCL5"= '#E8A7BA',
+  "CD8_c03_Tex_CXCL13"='#8A7FA0',
+  "CD8_c04_Tex_GNLY"= '#F4EFA9',
+  "CD8_c05_Tex_IFNG"= '#E77772',
+  "CD8_c06_T_IL7R"= '#4D4199',
+  "CD8_c07_Temra_FGFBP2"= '#F1B9AE'
+)
+
 df_gex = read.delim('input/df_1216.tsv',header = T) #gex+clin data
 df_clin <- read.csv("input/clin_metadata.csv")
 ## color setting
@@ -46,13 +56,13 @@ if(0){
     'c04_CD4_Tem_NR4A1'= '#6171A8',
     'c05_CD4_Treg_FOXP3'= '#BD5BA5',
     'c06_CD4_TOX'= '#D5E1B4',
-    'c07_CD8_Tem/Teff_TNFSF9'= '#F2D7D0',
-    'c08_CD8_Tem/Teff_HSPA1B'= '#E8A7BA',
-    'c09_CD8_Tem/Teff_GNLY'= '#8A7FA0',
-    'c10_CD8_Tem/Teff_GZMK'= '#F4EFA9',
-    'c11_CD8_Tex_CXCL13'= '#E77772',
-    'c12_CD8_Temra_FGFBP2'= '#4D4199',
-    'c13_CD8_IL7R'= '#F1B9AE',
+    "CD8_c01_Tem/Teff_CXCR4"= '#F2D7D0',
+    "CD8_c02_Tem/Teff_CCL5"= '#E8A7BA',
+    "CD8_c03_Tex_CXCL13"='#8A7FA0',
+    "CD8_c04_Tex_GNLY"= '#F4EFA9',
+    "CD8_c05_Tex_IFNG"= '#E77772',
+    "CD8_c06_T_IL7R"= '#4D4199',
+    "CD8_c07_Temra_FGFBP2"= '#F1B9AE',
     'c14_Tprf_MKI67'= '#C5A4C7',
     'c15_NK_CXXC5'= '#DF617B',
     'c16_NK/NKT_LAG3'= '#816AA9',
@@ -144,46 +154,75 @@ df_gex <- df_gex %>%
 
 ##UMAP
 ##immune major
-pdf(file="output/UMAP_immune_major.pdf",width = 8,height = 6)
+pdf(file="output/UMAP_immune_major.pdf",width =4/2.54,height = 4/2.54)
+immune_major_cell_colors1 <- c("B cell"="#3A6FA4",
+                               "T cell"="#E0823A",
+                               "NK cell"="#BA3931",
+                               "Myeloid\ncell"="#4E9669"
+)
 df_gex %>% 
   filter(CD45==1) %>%
+  mutate(ifelse(immune_major_celltype=="Myeloid cell","Myeloid\ncell",immune_major_celltype))
   ggplot(aes(x=umap1, y=umap2, color=immune_major_celltype)) + 
   geom_point(size=.1, shape=16, stroke=0) + 
   theme_dr() + #小箭头坐标轴 
+  theme(
+    axis.line.x.bottom = element_line2(
+      arrow = arrow(length = unit(0.06, "inches"), type = "closed", ends = "last"),
+      id = 1
+    ),
+    axis.line.y.left = element_line2(
+      arrow = arrow(length = unit(0.06, "inches"), type = "closed", ends = "last"),
+      id = 2
+    )
+  ) +
   scale_color_manual(values = immune_major_cell_colors, name='') + 
-  labs(x="UMAP1",y="UMAP2",title="(N=366138)")+
-  theme( plot.title = element_text(size = 18, hjust = 0.5),
+  labs(x="UMAP1",y="UMAP2",title="Major immune cell types\n(N=366138)")+
+  theme( plot.title = element_text(size = 6, hjust = 0.5),
          panel.grid = element_blank(),
-         axis.line = element_blank(),        # 去掉坐标轴线条
+         axis.line = element_line(arrow = arrow(length = unit(.5, "mm"), type = "closed")),
          axis.ticks = element_blank(),       # 去掉刻度线
          axis.text = element_blank(),        # 去掉刻度标签（如数值）
-         axis.title = element_text(size = 15, face = 'bold'),
-         legend.key.size = unit(1.4,'line'),
-         legend.text = element_text(size = 13),
-         legend.title = element_text(size = 15, face = 'bold'),
-         legend.position = c(0.6,0.9))+
-  guides(colour = guide_legend(override.aes = list(size=5, alpha = 1),nrow = 2))
+         axis.title = element_text(size = 6),
+         legend.key.size = unit(0.5,'line'),
+         legend.text = element_text(size = 5),
+         legend.title = element_blank(),
+         legend.position =c(0.7,-0.1),
+         plot.margin = margin(t = 5.5, r = 5.5, b = 7.5, l = 5.5, unit = "pt"))+
+  guides(colour = guide_legend(override.aes = list(size=2, alpha = 1),nrow =2))
 dev.off()
 
 ## immune middle
-pdf(file="output/UMAP_immune_middle.pdf",width = 8,height = 6)
+pdf(file="output/UMAP_immune_middle.pdf",width = 4/2.54,height = 4/2.54)
 df_gex %>% 
   filter(CD45==1) %>%
   ggplot(aes(x=umap1, y=umap2, color=immune_middle_celltype)) + 
   geom_point(size=.1, shape=16, stroke=0) + 
   theme_dr() + #小箭头坐标轴 
+  theme(
+    axis.line.x.bottom = element_line2(
+      arrow = arrow(length = unit(0.06, "inches"), type = "closed", ends = "last"),
+      id = 1
+    ),
+    axis.line.y.left = element_line2(
+      arrow = arrow(length = unit(0.06, "inches"), type = "closed", ends = "last"),
+      id = 2
+    )
+  ) +
   scale_color_manual(values = immune_middle_cell_colors, name='') + 
   labs(x="UMAP1",y="UMAP2")+
   theme( panel.grid = element_blank(),
          axis.line = element_blank(),        # 去掉坐标轴线条
          axis.ticks = element_blank(),       # 去掉刻度线
          axis.text = element_blank(),        # 去掉刻度标签（如数值）
-         axis.title = element_text(size = 15, face = 'bold'),
-         legend.key.size = unit(1.4,'line'),
-         legend.text = element_text(size = 13),
-         legend.title = element_text(size = 15, face = 'bold'),
-         legend.position = c(0.75,0.9))+
-  guides(colour = guide_legend(override.aes = list(size=5, alpha = 1),nrow = 3))
+         axis.title = element_text(size = 6),
+         legend.key.size = unit(0.2,'line'),
+         legend.margin = margin(t = 0, r = 0, b = 0, l = 0, unit = "pt"),
+         legend.text = element_text(size = 5),
+         legend.title = element_blank(),
+         legend.position = c(0.7,-0.1),
+         plot.margin = margin(t = 5.5, r = 7.5, b = 15.5, l = 5.5, unit = "pt"))+
+  guides(colour = guide_legend(override.aes = list(size=1.5, alpha = 1),ncol = 2))
 dev.off()
 
 ## Proportion of major celltypes over all immune cells in tumor
@@ -215,58 +254,111 @@ target_order <- c("NR.Pre", "NR.On", "NR.Post",
                   "R.Pre", "R.On", "R.Post")
 input$group_label <- factor(input$group_label, levels = target_order)
 
-#head(input)
-#summary(input$freq)
-
-### Plotting
-pdf(file = "output/Boxplot_byImmuneMajor_byResponse.pdf",width = 8,height = 6)
-input %>%
+##先看看顺序
+if(0){
+p <- input %>%
   ggplot(aes(x=group_label, y=freq)) +
-  geom_boxplot(aes(color=group_label), outlier.color = NA, lwd = 1, width=.5, fill=NA) +
-  geom_point(aes(color=group_label), size=1.5, stroke=1, position = position_jitter(width=.15)) +
+  geom_boxplot(aes(color=group_label), outlier.color = NA, lwd = 0.3, width=.5, fill=NA) +
+  geom_point(aes(color=group_label), size=.5, stroke=0, position = position_jitter(width=.15)) +
   theme_pubr() + 
   facet_wrap(~immune_major_celltype, ncol=2, scales = 'free_y') +
-  labs(x="",y="Frequency",title = expression(underline("In Tumor"))) +
+  labs(x="",y="Frequency",title = NULL) +
   scale_color_manual(values = c("NR.Pre"="#7AA6DCFF","NR.On"="#0073C2FF",
                                 "NR.Post"="#003C67FF","R.Pre"="#CD534CFF",
                                 "R.On"="#A73030FF","R.Post"="#810D14FF"
-                                )) +
-  theme(strip.text.x = element_text(size = 15),
+  )) +
+  scale_y_continuous(expand = expansion(mult = c(0.05, 0.1)))+
+  theme(strip.text.x = element_text(size = 6),
         strip.background =element_rect(fill=NA, color = 'white', size = 1), 
-        axis.text.x = element_text(size=15,angle = 45,hjust = 1, vjust = 1), 
-        axis.text.y = element_text(size=15),
-        axis.title = element_text(size = 15),
-        axis.line = element_line(size = .5),
-        plot.title = element_text(hjust = 0.5,size = 18),
+        axis.text.x = element_text(size=6,angle = 45,hjust = 1, vjust = 1), 
+        axis.text.y = element_text(size=6),
+        axis.title = element_text(size = 6),
+        axis.line = element_line(size = .3),
+        plot.title = element_text(hjust = 0.5,size = 6),
         legend.position = 'none',
         #legend.key.size = unit(1.4,'line'),
         #legend.text = element_text(size = 13),
         #legend.title = element_text(size = 20),
-        plot.margin = margin(t=30, l=10)
+        plot.margin = margin(t=5, l=5,r=5,b=0),
   )
-dev.off()
-#calculating p
-my_comparisons <- list(
-  c("NR.Pre", "R.Pre"),
-  c("NR.On", "R.On"),
-  c("NR.Post", "R.Post"),
-  c("R.Pre","R.On"),
-  c("R.Pre","R.Post"),
-  c("R.On","R.Post"),
-  c("NR.Pre","NR.On"),
-  c("NR.On","NR.Post"),
-  c("NR.Pre","NR.Post")
-)
+
+print(p)
+}
+#head(input)
+#summary(input$freq)
+
+### Plotting
+pdf(file = "output/Boxplot_byImmuneMajor_byResponse.pdf",width = 6.5/2.54,height = 4/2.54)
 stat_result <- input %>%
   group_by(immune_major_celltype) %>%
-  wilcox_test(freq ~ group_label, comparisons = my_comparisons) %>%
+  wilcox_test(freq ~ group_label, comparisons = 
+                list(
+                  c("NR.Pre", "R.Pre"),
+                  c("NR.On", "R.On"),
+                  c("NR.Post", "R.Post"),
+                  c("R.Pre","R.On"),
+                  c("R.Pre","R.Post"),
+                  c("R.On","R.Post"),
+                  c("NR.Pre","NR.On"),
+                  c("NR.On","NR.Post"),
+                  c("NR.Pre","NR.Post")
+                )) %>%
   adjust_pvalue(method = "BH") %>%
   add_significance("p.adj") %>%
-  select(immune_major_celltype, group1, group2, p, p.adj, p.adj.signif)
-tmp <- stat_result %>%
-  filter(p<0.2)
-print(tmp)
-
+  filter(p < 0.2) %>%
+  add_xy_position(x = "group_label", step.increase = 0.03,scales = "free_y") %>%
+  # ================= 新增代码：消除隐形占位 =================
+  group_by(immune_major_celltype) %>%
+  arrange(y.position) %>% # 确保括号从低到高排序
+  mutate(
+    # 找到当前分面中最贴近箱线图的那个基础高度
+    base_y = min(y.position),
+    # 重新紧凑堆叠：只为真正存在的行增加高度（这里的 0.08 代表阶梯间距，可根据视觉效果微调）
+    y.position = base_y + (row_number() - 1) * (base_y * 0.25)
+  ) %>%
+  ungroup()
+# ==========================================================# 自动计算坐标
+p <- input %>%
+  ggplot(aes(x=group_label, y=freq)) +
+  geom_boxplot(aes(color=group_label), outlier.color = NA, lwd = 0.3, width=.5, fill=NA) +
+  geom_point(aes(color=group_label), size=.5, stroke=0, position = position_jitter(width=.15)) +
+  theme_pubr() + 
+  facet_wrap(~immune_major_celltype, ncol=2, scales = 'free_y') +
+  labs(x="",y="Frequency",title = NULL) +
+  scale_color_manual(values = c("NR.Pre"="#7AA6DCFF","NR.On"="#0073C2FF",
+                                "NR.Post"="#003C67FF","R.Pre"="#CD534CFF",
+                                "R.On"="#A73030FF","R.Post"="#810D14FF"
+                                )) +
+  theme(
+    # 1. 压缩分面标题的上下留白（默认会有较大的margin）
+    strip.text.x = element_text(size=5, margin = margin(t = 1, b = 1, unit = "pt")),
+    # 建议直接去掉 strip 的背景，比设置白色边框更省空间
+    strip.background = element_blank(), 
+    
+    # 2. 调小分面图之间的纵向间距和横向间距
+    panel.spacing.y = unit(1, "mm"),    # 纵向间距，如果还觉得大可以改为 0.5 mm
+    panel.spacing.x = unit(1, "mm"),    # 横向间距
+    
+    axis.text.x = element_text(size=6, angle = 45, hjust = 1, vjust = 1), 
+    axis.text.y = element_text(size=6),
+    axis.title = element_text(size = 6),
+    axis.line = element_line(size = .3),
+    plot.title = element_text(hjust = 0.5,size = 6),
+    legend.position = 'none',
+    plot.margin = margin(t=2, l=2, r=2, b=0) # 整体画布边缘也可以再稍微收紧一点
+  )
+if (nrow(stat_result) > 0) {
+  p <- p + stat_pvalue_manual(
+    stat_result, 
+    label = "p", 
+    tip.length = 0.01,
+    size = 1.5,
+    hide.ns = FALSE
+  ) +
+    scale_y_continuous(expand = expansion(mult = c(0.05, 0.25)))
+}
+print(p)
+dev.off()
 
 ## Proportion of middle celltypes over all immune cells in tumor
 ### Calculating abundance matrix
@@ -301,31 +393,75 @@ input$group_label <- factor(input$group_label, levels = target_order)
 #summary(input$freq)
 
 ### Plotting
-pdf(file = "output/Boxplot_byImmuneMiddle_byResponse.pdf",width = 8,height = 8)
-input %>%
+pdf(file = "output/Boxplot_byImmuneMiddle_byResponse.pdf",width = 12/2.54,height = 4/2.54)
+stat_result <- input %>%
+  group_by(immune_middle_celltype) %>%
+  wilcox_test(freq ~ group_label, comparisons = 
+                list(
+                  c("NR.Pre", "R.Pre"),
+                  c("NR.On", "R.On"),
+                  c("NR.Post", "R.Post"),
+                  c("R.Pre","R.On"),
+                  c("R.Pre","R.Post"),
+                  c("R.On","R.Post"),
+                  c("NR.Pre","NR.On"),
+                  c("NR.On","NR.Post"),
+                  c("NR.Pre","NR.Post")
+                )) %>%
+  adjust_pvalue(method = "BH") %>%
+  add_significance("p.adj") %>%
+  filter(p < 0.2) %>%
+  add_xy_position(x = "group_label", step.increase = 0.03,scales = "free_y") %>%
+  # ================= 新增代码：消除隐形占位 =================
+group_by(immune_middle_celltype) %>%
+  arrange(y.position) %>% # 确保括号从低到高排序
+  mutate(
+    # 找到当前分面中最贴近箱线图的那个基础高度
+    base_y = min(y.position),
+    # 重新紧凑堆叠：只为真正存在的行增加高度（这里的 0.08 代表阶梯间距，可根据视觉效果微调）
+    y.position = base_y + (row_number() - 1) * (base_y * 0.25)
+  ) %>%
+  ungroup()
+p <- input %>%
   ggplot(aes(x=group_label, y=freq)) +
-  geom_boxplot(aes(color=group_label), outlier.color = NA, lwd = 1, width=.5, fill=NA) +
-  geom_point(aes(color=group_label), size=1.5, stroke=1, position = position_jitter(width=.15)) +
+  geom_boxplot(aes(color=group_label), outlier.color = NA, lwd = .3, width=.5, fill=NA) +
+  geom_point(aes(color=group_label), size=.5, stroke=0, position = position_jitter(width=.15)) +
   theme_pubr() + 
-  facet_wrap(~immune_middle_celltype, ncol=2, scales = 'free_y') +
-  labs(x="",y="Frequency",title = expression(underline("In Tumor"))) +
+  facet_wrap(~immune_middle_celltype, ncol=4, scales = 'free_y') +
+  labs(x="",y="Frequency",title = NULL) +
   scale_color_manual(values = c("NR.Pre"="#7AA6DCFF","NR.On"="#0073C2FF",
                                 "NR.Post"="#003C67FF","R.Pre"="#CD534CFF",
                                 "R.On"="#A73030FF","R.Post"="#810D14FF"
   )) +
-  theme(strip.text.x = element_text(size = 15),
-        strip.background =element_rect(fill=NA, color = 'white', size = 1), 
-        axis.text.x = element_text(size=15,angle = 45,hjust = 1, vjust = 1), 
-        axis.text.y = element_text(size=15),
-        axis.title = element_text(size = 15),
-        axis.line = element_line(size = .5),
-        plot.title = element_text(hjust = 0.5,size = 18),
-        legend.position = 'none',
-        #legend.key.size = unit(1.4,'line'),
-        #legend.text = element_text(size = 13),
-        #legend.title = element_text(size = 20),
-        plot.margin = margin(t=30, l=10)
+  theme(
+    # 1. 压缩分面标题的上下留白（默认会有较大的margin）
+    strip.text.x = element_text(size=5, margin = margin(t = 1, b = 1, unit = "pt")),
+    # 建议直接去掉 strip 的背景，比设置白色边框更省空间
+    strip.background = element_blank(), 
+    
+    # 2. 调小分面图之间的纵向间距和横向间距
+    panel.spacing.y = unit(1, "mm"),    # 纵向间距，如果还觉得大可以改为 0.5 mm
+    panel.spacing.x = unit(1, "mm"),    # 横向间距
+    
+    axis.text.x = element_text(size=6, angle = 45, hjust = 1, vjust = 1), 
+    axis.text.y = element_text(size=6),
+    axis.title = element_text(size = 6),
+    axis.line = element_line(size = .3),
+    plot.title = element_text(hjust = 0.5,size = 6),
+    legend.position = 'none',
+    plot.margin = margin(t=2, l=2, r=2, b=0) # 整体画布边缘也可以再稍微收紧一点
   )
+if (nrow(stat_result) > 0) {
+  p <- p + stat_pvalue_manual(
+    stat_result, 
+    label = "p", 
+    tip.length = 0.01,
+    size = 1.5,
+    hide.ns = FALSE
+  ) +
+    scale_y_continuous(expand = expansion(mult = c(0.05, 0.25)))
+}
+print(p)
 dev.off()
 #calculating p
 my_comparisons <- list(
@@ -350,7 +486,6 @@ tmp <- stat_result %>%
 print(tmp)
 
 ## Proportion of immune major cell types in each sample
-##### matrix
 mat1 <- df_clin %>%
   left_join(df_gex,by=c("patient_id")) %>%
   dplyr::select(pCR,MPR,patient_id,patient_number,treatment_stage,anatomic_site) %>%
@@ -387,7 +522,8 @@ lgd_MPR = Legend(
   grid_height = unit(0.4, "cm"), # 区别于前面的legend_height
   grid_width = unit(4, "mm"),
   border = "white",
-  legend_gp = gpar(fill = c("#8A281E",
+  title_gp = gpar(fontsize = 10),
+  legend_gp = gpar(fontsize = 10,fill = c("#8A281E",
                             "#5778A2",
                             "grey"
   )))
@@ -400,7 +536,8 @@ lgd_pCR = Legend(nrow=1,
                  grid_height = unit(0.4, "cm"), # 区别于前面的legend_height
                  grid_width = unit(4, "mm"),
                  border = "white",
-                 legend_gp = gpar(fill = c("#FCB07E",
+                 title_gp = gpar(fontsize = 10),
+                 legend_gp = gpar(fontsize = 10,fill = c("#FCB07E",
                                            "#FFEBD9",
                                            "grey"
                  )))
@@ -413,7 +550,8 @@ lgd_treatmentstage = Legend(nrow = 1,
                             grid_height = unit(0.4, "cm"), # 区别于前面的legend_height
                             grid_width = unit(4, "mm"),
                             border = "white",
-                            legend_gp = gpar(fill = c("#E7872B",
+                            title_gp = gpar(fontsize = 10),
+                            legend_gp = gpar(fontsize = 10,fill = c("#E7872B",
                                                       "#925A44",
                                                       "#C03830"
                             )))
@@ -425,7 +563,8 @@ lgd_tissue = Legend(nrow = 1,
                     grid_height = unit(0.4, "cm"), # 区别于前面的legend_height
                     grid_width = unit(4, "mm"),
                     border = "white",
-                    legend_gp = gpar(fill = c("#65B7B3",
+                    title_gp = gpar(fontsize = 10),
+                    legend_gp = gpar(fontsize = 10,fill = c("#65B7B3",
                                               "#EEB4D6")))
 lgd_majorcelltype = Legend(
   by_row = T,
@@ -435,7 +574,8 @@ lgd_majorcelltype = Legend(
   grid_height = unit(0.4, "cm"), # 区别于前面的legend_height
   grid_width = unit(4, "mm"),
   border = "white",
-  legend_gp = gpar(fill = c("#3A6FA4",
+  title_gp = gpar(fontsize = 10),
+  legend_gp = gpar(fontsize = 10,fill = c("#3A6FA4",
                             "#4E9669",
                             "#BA3931",
                             "#E0823A")))
@@ -461,29 +601,52 @@ m <- m[,c(4,3,2,1)]
 bottom_ha <- HeatmapAnnotation(foo = anno_barplot(m, gp = gpar(fill =c("#E0823A",
                                                                        "#BA3931",
                                                                        "#4E9669",
-                                                                       "#3A6FA4"
-                                                                       
-)),
+                                                                       "#3A6FA4")),
 bar_width = 1,
-height = unit(3, "cm")),
+height = unit(3, "cm"),
+axis_param = list(
+  gp = gpar(fontsize = 12),     # 调整纵轴刻度数字的大小
+  side = "left",               # 确保轴在左侧
+  labels_rot = 0               # 标签旋转角度
+)
+),
 show_annotation_name = FALSE)
-ht1 <- Heatmap(mat1,
+ht1 <- Heatmap(mat1[,1:58],
                row_split=row_split,
                row_labels = c("Response-pCR","Response-MPR","Tissue","Sample Stage"),
-               column_split = col_split,
+               column_split = col_split[1:58],
                col=col,
                row_title = NULL,
-               row_names_gp = gpar(fontsize =12),
+               row_names_gp = gpar(fontsize =10),
                show_column_names = FALSE,
-               column_title_gp = gpar(fontsize = 12),
+               column_title_gp = gpar(fontsize = 10),
                column_title_side = "bottom",
                column_title_rot = 90,
-               width = ncol(mat1)*unit(3, "mm"),
-               height = nrow(mat1)*unit(4, "mm"),
+               width = ncol(mat1)*unit(1.2, "mm"),
+               height = nrow(mat1)*unit(3, "mm"),
                row_gap = unit(2, "mm"),
                column_gap = unit(1.5, "mm"),
                show_heatmap_legend = FALSE,
-               bottom_annotation = bottom_ha,
+               bottom_annotation = bottom_ha[1:58],
+               na_col = "grey",
+)
+ht2 <- Heatmap(mat1[,59:120],
+               row_split=row_split,
+               row_labels = c("Response-pCR","Response-MPR","Tissue","Sample Stage"),
+               column_split = col_split[59:120],
+               col=col,
+               row_title = NULL,
+               row_names_gp = gpar(fontsize =10),
+               show_column_names = FALSE,
+               column_title_gp = gpar(fontsize = 10),
+               column_title_side = "bottom",
+               column_title_rot = 90,
+               width = ncol(mat1)*unit(1.2, "mm"),
+               height = nrow(mat1)*unit(3, "mm"),
+               row_gap = unit(2, "mm"),
+               column_gap = unit(1.5, "mm"),
+               show_heatmap_legend = FALSE,
+               bottom_annotation = bottom_ha[59:120],
                na_col = "grey",
 )
 pd = packLegend(lgd_MPR,lgd_pCR,lgd_treatmentstage,lgd_tissue,lgd_majorcelltype,
@@ -491,15 +654,13 @@ pd = packLegend(lgd_MPR,lgd_pCR,lgd_treatmentstage,lgd_tissue,lgd_majorcelltype,
                 max_height = unit(20, "cm"), 
                 row_gap = unit(2, "mm") 
 ) 
-pdf("output/Propheatmap_Immune.pdf",width = 22,height = 6)
-draw(ht1,annotation_legend_list=pd)  
+pdf("output/Proportion_heatmap_430_part1.pdf",width = 17.5/2.4, height = 4)
+ht1
 dev.off()
-
-###修改为两行
-
-
-
-
-
-
+pdf("output/Proportion_heatmap_430_part2.pdf",width = 17.5/2.4, height = 4)
+ht2
+dev.off()
+pdf("output/Proportion_heatmap_430_part3.pdf",width = 3, height = 4)
+grid.draw(pd)
+dev.off()
 

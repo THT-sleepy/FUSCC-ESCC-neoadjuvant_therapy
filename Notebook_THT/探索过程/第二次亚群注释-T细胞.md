@@ -46,6 +46,7 @@ marker_genes = {
 "T" :["CD4","CD8A","CD8B","CD3D","CD3E","CD3G"],
 "NK":["FCGR3A","KLRC1","NCAM1"],
 "Tprf":["MKI67","TOP2A","STMN1"],
+"gdT"
 }
 marker_genes_in_data = {}
 for ct, markers in marker_genes.items():

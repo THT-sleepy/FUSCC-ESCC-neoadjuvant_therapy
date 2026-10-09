@@ -25,6 +25,11 @@ We defined the Tex progenitor (Texp) score and the exhaustion score using signat
 ##Principal Component Analysis
 To evaluate transcriptomic heterogeneity specifically within the T cell compartment, single-cell expression profiles of T cells were aggregated into sample-level pseudo-bulk data, normalized (CPM), log-transformed, and scaled. PCA was subsequently performed using the top 2,000 highly variable genes. In contrast, to characterize the global dynamic remodeling of the tumor microenvironment, we analyzed the compositional shifts of all annotated cell types in paired longitudinal samples, following the methodology of Liu et al. [1]. The fold-change in cell proportions (Post/Pre ratio) was calculated for each cluster, transformed using the Centered Log-Ratio (CLR) method (pseudocount $\epsilon=10^{-4}$), and subjected to PCA to identify evolutionary patterns associated with clinical response.
 Reference:胸科CC
+
+## Pearson相关性分析
+
+我们参考了郭(董晨CC)的做法。We identified the top 2,000 highly variable genes for each sample and integrated them using the ’selectintegrationfeatures’ function inthe Seurat R package. Subsequently, we calculated the average expression levels of these highly variable genes in each group ofcells by employing the ’AverageExpression’ function in Seurat. To assess the similarities among the four groups of cells, we calculated the Pearson correlation based on the average gene expression levels across the groups using the ’cor’ function in R. The heatmap illustrating these correlations was generated using the ’Heatmap’ function in the R package ComplexHeatmap (v.2.25.3)(Figures ?).
+
 ## Sample Collection
 
 ## Sequence Analysis
